@@ -3,10 +3,11 @@
 import { MACHINES } from "@/data/seed";
 import { DateToolbar } from "@/components/DateToolbar";
 import { useDemoStore } from "@/context/DemoStore";
-import { formatDayShort, weekDatesFor } from "@/lib/dates";
+import { formatDayLabel, formatDayShort, weekDatesFor } from "@/lib/dates";
 import {
   assignmentForMachine,
   coverageForDay,
+  coverageForWeek,
   getPerson,
   isConflictSlot,
 } from "@/lib/schedule";
@@ -14,17 +15,22 @@ import {
 export function MachineBoard() {
   const { state, selectedDate, viewMode, openAssign } = useDemoStore();
   const week = weekDatesFor(selectedDate);
-  const coverage = coverageForDay(
-    state,
-    viewMode === "day" ? selectedDate : week[0],
-  );
+  const coverage =
+    viewMode === "day"
+      ? coverageForDay(state, selectedDate)
+      : coverageForWeek(state, week);
+
+  const coverageLabel =
+    viewMode === "day"
+      ? `${coverage.covered} of ${coverage.total} machines covered ${formatDayLabel(selectedDate)}`
+      : `${coverage.covered} of ${coverage.total} machines covered this week`;
 
   return (
     <div className="space-y-4">
       <DateToolbar />
 
       <p className="rounded-xl border-2 border-stone-800 bg-white px-4 py-3 text-lg font-extrabold text-stone-950">
-        {coverage.covered} of {coverage.total} machines covered today
+        {coverageLabel}
       </p>
 
       {/* Phone: stacked day cards */}
@@ -43,6 +49,7 @@ export function MachineBoard() {
                 : undefined;
               const conflict = isConflictSlot(state, date, machine.id);
               const empty = !assignment || conflict;
+              const actionLabel = empty ? "Assign" : "Change";
 
               return (
                 <button
@@ -65,14 +72,14 @@ export function MachineBoard() {
                       }`}
                     >
                       {conflict
-                        ? `${person?.name ?? "?"} — day off (needs operator)`
+                        ? `${person?.name ?? "?"}, day off (needs operator)`
                         : person
                           ? person.name
                           : "Needs operator"}
                     </div>
                   </div>
                   <span className="shrink-0 text-sm font-bold text-stone-600">
-                    Tap
+                    {actionLabel}
                   </span>
                 </button>
               );
@@ -130,7 +137,7 @@ export function MachineBoard() {
                           }`}
                         >
                           {conflict
-                            ? `${person?.name ?? "?"} off`
+                            ? `${person?.name ?? "?"}, day off`
                             : (person?.name ?? "Needs operator")}
                         </button>
                       </td>

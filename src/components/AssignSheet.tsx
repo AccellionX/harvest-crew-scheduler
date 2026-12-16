@@ -5,6 +5,7 @@ import { useDemoStore } from "@/context/DemoStore";
 import { formatDayLabel } from "@/lib/dates";
 import {
   assignmentForMachine,
+  assignSortRank,
   blockReason,
   getPerson,
 } from "@/lib/schedule";
@@ -33,8 +34,8 @@ export function AssignSheet() {
   const ranked = [...state.people].sort((a, b) => {
     const ra = blockReason(state, assignTarget.date, assignTarget.machineId, a);
     const rb = blockReason(state, assignTarget.date, assignTarget.machineId, b);
-    if (!ra && rb) return -1;
-    if (ra && !rb) return 1;
+    const rankDiff = assignSortRank(ra) - assignSortRank(rb);
+    if (rankDiff !== 0) return rankDiff;
     return a.name.localeCompare(b.name);
   });
 
@@ -67,7 +68,7 @@ export function AssignSheet() {
               <p className="mt-1 text-sm font-semibold text-stone-700">
                 {currentPerson
                   ? `Now: ${currentPerson.name}`
-                  : "Empty — needs operator"}
+                  : "Empty, needs operator"}
               </p>
             </div>
             <button
@@ -98,6 +99,7 @@ export function AssignSheet() {
               person,
             );
             const available = reason === null;
+            const alreadyOn = reason?.startsWith("Already on") ?? false;
             const isCurrent = current?.personId === person.id;
 
             return (
@@ -109,11 +111,17 @@ export function AssignSheet() {
                   className={`flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 px-4 py-3 text-left ${
                     available
                       ? "border-emerald-800 bg-emerald-50 text-stone-950"
-                      : "cursor-not-allowed border-stone-300 bg-stone-200 text-stone-500"
+                      : alreadyOn
+                        ? "cursor-not-allowed border-amber-700 bg-amber-100 text-amber-950"
+                        : "cursor-not-allowed border-stone-300 bg-stone-200 text-stone-500"
                   } ${isCurrent ? "ring-2 ring-emerald-700 ring-offset-2" : ""}`}
                 >
                   <span className="text-base font-extrabold">{person.name}</span>
-                  <span className="shrink-0 text-sm font-semibold">
+                  <span
+                    className={`shrink-0 text-sm font-semibold ${
+                      alreadyOn ? "text-amber-900" : ""
+                    }`}
+                  >
                     {isCurrent
                       ? "Assigned"
                       : available

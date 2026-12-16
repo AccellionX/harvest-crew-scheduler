@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   description:
     "Mobile-first demo for assigning a 25-person farm crew to harvest machines.",
   applicationName: "Harvest Crew Scheduler",
+  robots: {
+    index: false,
+    follow: false,
+  },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,

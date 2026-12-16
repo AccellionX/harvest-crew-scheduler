@@ -79,7 +79,7 @@ export function MySchedule() {
                     </div>
                     {off && (
                       <p className="mt-2 text-sm font-bold text-red-900">
-                        Marked day off — tell the boss this slot needs cover.
+                        Marked day off. Tell the boss this slot needs cover.
                       </p>
                     )}
                   </li>

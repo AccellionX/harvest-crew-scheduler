@@ -71,6 +71,28 @@ export function coverageForDay(
   return { covered, total };
 }
 
+export function coverageForWeek(
+  state: DemoState,
+  dates: DateKey[],
+): { covered: number; total: number } {
+  let covered = 0;
+  let total = 0;
+  for (const date of dates) {
+    const day = coverageForDay(state, date);
+    covered += day.covered;
+    total += day.total;
+  }
+  return { covered, total };
+}
+
+/** Sort order: Available, Already on, Day off, Not cleared. */
+export function assignSortRank(reason: AssignBlockReason | null): number {
+  if (reason === null) return 0;
+  if (reason.startsWith("Already on")) return 1;
+  if (reason === "Day off") return 2;
+  return 3; // Not cleared
+}
+
 export function blockReason(
   state: DemoState,
   date: DateKey,

@@ -57,8 +57,8 @@ export function CrewScreen() {
                       conflict
                         ? "Day off but still assigned"
                         : off
-                          ? "Day off — tap to make available"
-                          : "Available — tap to mark day off"
+                          ? "Day off, tap to make available"
+                          : "Available, tap to mark day off"
                     }
                   >
                     <div>{formatDayShort(date)}</div>

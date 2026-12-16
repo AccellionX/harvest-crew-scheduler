@@ -74,7 +74,8 @@ function AppFrame() {
             />
           </div>
           <p className="border-t border-stone-300 px-4 py-1.5 text-center text-xs font-semibold text-stone-600">
-            Demo with sample data
+            Demo built from your harvest calendar. Machine clearances and
+            Operators 1 to 7 are placeholders.
           </p>
         </div>
       </nav>
