@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": "20.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -17,15 +17,13 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/oxide-darwin-arm64": "^4.3.5",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "4.1.18",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^10",
+    "eslint": "^9",
     "eslint-config-next": "16.5.2",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.1.18",
     "typescript": "^5"
   }
 }
